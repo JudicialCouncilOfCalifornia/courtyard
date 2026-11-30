@@ -13,18 +13,21 @@
     {% endif %}
 
     <div class="jcc-timeline__wrapper">
-      <ul class="jcc-timeline slider" aria-label="timeline">
-        {% for item in timeline.items %}
-          <li>
-            {% include '@molecules/blocks/timeline-item/timeline-item.twig' with {
-              timeline_item: item,
-            } %}
-          </li>
-        {% endfor %}
-      </ul>
+      <div class="jcc-timeline__viewport" tabindex="-1">
+        <ol class="jcc-timeline" role="list" aria-label="timeline">
+          {% for item in timeline.items %}
+            <li>
+              <span class="jcc-timeline__step">{{ 'Step @number'|t({'@number': loop.index}) }}</span>
+              {% include '@molecules/blocks/timeline-item/timeline-item.twig' with {
+                timeline_item: item,
+              } %}
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
 
       {# @todo: Remove these as variables? #}
-      <button class="jcc-timeline__scroller--left">
+      <button type="button" class="jcc-timeline__scroller--left">
         <span class="jcc-timeline__label">{{ "Scroll Left"|t }}</span>
         <span class="jcc-timeline__scroller-icon">
           {% include '@atoms/icons/icon.twig' with {
@@ -37,7 +40,7 @@
         </span>
       </button>
 
-      <button class="jcc-timeline__scroller--right is-active">
+      <button type="button" class="jcc-timeline__scroller--right">
         <span class="jcc-timeline__label">{{ "Scroll Right"|t }}</span>
         <span class="jcc-timeline__scroller-icon">
           {% include '@atoms/icons/icon.twig' with {
