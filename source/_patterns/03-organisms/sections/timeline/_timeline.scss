@@ -1,5 +1,3 @@
-@import "../../../../../node_modules/slick-carousel/slick/slick.scss";
-
 .jcc-timeline-section {
   @include section-wrapper;
   @include u-position(relative);
@@ -69,7 +67,6 @@
 
   @include at-media(tablet-lg) {
     @include grid-row;
-    @include u-overflow-x(auto);
     @include u-flex(no-wrap);
   }
 
@@ -78,15 +75,13 @@
     @include u-padding-bottom(4);
 
     @include at-media(tablet-lg) {
-      @include grid-col(4);
+      @include grid-col(3);
+      @include u-position(relative);
+      flex-shrink: 0;
 
-      > * {
+      > .jcc-timeline-item {
         @include u-padding-top(4);
       }
-    }
-
-    @include at-media(tablet-lg) {
-      @include grid-col(3);
     }
   }
 
@@ -113,11 +108,11 @@
 }
 
 // remove line from last timeline item
-.jcc-timeline:not(.slick-initialized) li:last-of-type .jcc-timeline-item__title:after,
-.slick-slide:last-of-type .jcc-timeline-item__title:after {
+.jcc-timeline > li:last-child .jcc-timeline-item__title:after {
   @include u-width(0);
 }
 
+.jcc-timeline__step,
 .jcc-timeline__label {
   @include sr-only();
 }
@@ -134,10 +129,21 @@
   border-radius: 50%;
   z-index: 10;
 
-  &.is-active {
+  .jcc-timeline__wrapper--scrollable & {
     @include at-media(tablet-lg) {
       @include u-display(block);
     }
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+  }
+}
+
+// Keep overflow on a separate element so the list retains its native structure.
+.jcc-timeline__viewport {
+  @include at-media(tablet-lg) {
+    @include u-overflow-x(auto);
   }
 }
 

@@ -1,96 +1,42 @@
-require("slick-carousel");
-
-function initControls(slider) {
-  $(slider).on("keydown", function(e) {
-    switch (e.which) {
-      case 37: // left
-        $(e.currentTarget).slick("slickPrev");
-        break;
-      case 39: // right
-        $(e.currentTarget).slick("slickNext");
-        break;
-      default:
-        return;
-    }
-    e.preventDefault();
-  });
-  // Hide slide left on init
-  $(slider)
-    .siblings(".jcc-timeline__scroller--left")
-    .hide();
-  $(slider).on("afterChange", function(e, slick, direction) {
-    const sliderPerView = Math.ceil(slick.listWidth / slick.slideWidth);
-    if (direction === 0) {
-      $(e.currentTarget)
-        .siblings(".jcc-timeline__scroller--left")
-        .hide();
-      if (slick.slideCount > sliderPerView) {
-        $(e.currentTarget)
-          .siblings(".jcc-timeline__scroller--right")
-          .show();
-      }
-    } else {
-      if (sliderPerView + direction === slick.slideCount) {
-        $(e.currentTarget)
-          .siblings(".jcc-timeline__scroller--right")
-          .hide();
-      } else {
-        $(e.currentTarget)
-          .siblings(".jcc-timeline__scroller--right")
-          .show();
-      }
-      $(e.currentTarget)
-        .siblings(".jcc-timeline__scroller--left")
-        .show();
-    }
-  });
-}
-
-function settings(slider) {
-  const defaultSettings = {
-    infinite: false,
-    slidesToShow: 4,
-    nextArrow: $(slider).siblings(".jcc-timeline__scroller--right"),
-    prevArrow: $(slider).siblings(".jcc-timeline__scroller--left"),
-    responsive: [
-      {
-        breakpoint: 880,
-        arrows: true,
-        settings: {
-          slidesToShow: 4,
-          dots: false
-        }
-      },
-      {
-        breakpoint: 880,
-        settings: "unslick"
-      }
-    ]
-  };
-  return defaultSettings;
-}
-
-$(".slider").each(function(_, slider) {
-  if (slider.children.length > 4) {
-    $(slider).slick(settings(slider));
-    initControls(slider);
-  } else {
-    $(slider)
-      .siblings(".jcc-timeline__scroller--left")
-      .hide();
-    $(slider)
-      .siblings(".jcc-timeline__scroller--right")
-      .hide();
+document.querySelectorAll(".jcc-timeline__wrapper").forEach(function(wrapper) {
+  const list = wrapper.querySelector(".jcc-timeline");
+  if (!list || list.children.length <= 4) {
+    return;
   }
-});
 
-$(window).on("resize", function() {
-  if ($(window).width() > 640) {
-    $(".slider").each(function(_, slider) {
-      if (!$(slider).hasClass("slick-initialized") && slider.children.length > 4) {
-        $(slider).slick(settings(slider));
-        initControls(slider);
-      }
-    });
+  const viewport = wrapper.querySelector(".jcc-timeline__viewport");
+  const left = wrapper.querySelector(".jcc-timeline__scroller--left");
+  const right = wrapper.querySelector(".jcc-timeline__scroller--right");
+
+  function updateControls() {
+    const styles = getComputedStyle(viewport);
+    const overflow = viewport.scrollWidth - viewport.clientWidth;
+    const scrollable = overflow > 1 && styles.overflowX === "auto";
+    const rtl = styles.direction === "rtl";
+    const offset = Math.abs(viewport.scrollLeft);
+    const atStart = offset <= 1;
+    const atEnd = offset >= overflow - 1;
+
+    wrapper.classList.toggle("jcc-timeline__wrapper--scrollable", scrollable);
+    left.setAttribute("aria-disabled", String(rtl ? atEnd : atStart));
+    right.setAttribute("aria-disabled", String(rtl ? atStart : atEnd));
   }
+
+  function scrollStep(button, direction) {
+    if (button.getAttribute("aria-disabled") !== "true") {
+      viewport.scrollLeft += direction * list.firstElementChild.getBoundingClientRect().width;
+      updateControls();
+    }
+  }
+
+  left.addEventListener("click", function() {
+    scrollStep(left, -1);
+  });
+  right.addEventListener("click", function() {
+    scrollStep(right, 1);
+  });
+
+  viewport.addEventListener("scroll", updateControls);
+  window.addEventListener("resize", updateControls);
+  updateControls();
 });
