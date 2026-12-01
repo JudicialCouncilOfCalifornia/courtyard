@@ -76,6 +76,7 @@
 
     @include at-media(tablet-lg) {
       @include grid-col(3);
+      @include u-position(relative);
       flex-shrink: 0;
 
       > .jcc-timeline-item {

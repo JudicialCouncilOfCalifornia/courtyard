@@ -17,7 +17,7 @@
         <ol class="jcc-timeline" role="list" aria-label="timeline">
           {% for item in timeline.items %}
             <li>
-              <span class="jcc-timeline__step">{{ 'Step @number'|t({'@number': loop.index}) }}</span>
+              <span class="jcc-timeline__step">{{ 'Step @number'|t|replace({'@number': loop.index}) }}</span>
               {% include '@molecules/blocks/timeline-item/timeline-item.twig' with {
                 timeline_item: item,
               } %}
