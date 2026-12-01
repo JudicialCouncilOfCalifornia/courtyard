@@ -13,7 +13,7 @@
     {% endif %}
 
     <div class="jcc-timeline__wrapper">
-      <ul class="jcc-timeline slider" aria-label="timeline">
+      <ol class="jcc-timeline slider" aria-label="timeline">
         {% for item in timeline.items %}
           <li>
             {% include '@molecules/blocks/timeline-item/timeline-item.twig' with {
@@ -21,7 +21,7 @@
             } %}
           </li>
         {% endfor %}
-      </ul>
+      </ol>
 
       {# @todo: Remove these as variables? #}
       <button class="jcc-timeline__scroller--left">
