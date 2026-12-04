@@ -19,6 +19,9 @@
 .jcc-header--inverted .usa-nav input:focus,
 .jcc-header--inverted .usa-navbar a:focus,
 .jcc-header--inverted .usa-navbar button:focus,
+// ADA-959: Inverse (outline-on-dark) buttons; the variant is only used
+// on dark surfaces.
+.usa-button.usa-button--inverse:focus,
 // Switchboard dark variants: footer-row buttons sit on the dark band.
 .jcc-switchboard--has-background-color--dark .jcc-switchboard__footer .usa-button:focus,
 .jcc-switchboard--has-background-color--dark--primary .jcc-switchboard__footer .usa-button:focus,
