@@ -1,0 +1,58 @@
+// ADA-978: Underline as the focus indicator for header navigation links.
+// The header menu sits over page-specific background colors and images,
+// so no single outline color can guarantee 3:1 contrast everywhere. An
+// underline is drawn in the link's own text color, which already
+// contrasts with its background, so the indicator stays visible on any
+// surface. Shown on hover and focus (not as a default state); the focus
+// outline square is suppressed for these text links per the ADA-978
+// design decision. Squares remain for images and cards, which have no
+// text to underline.
+
+.usa-nav__primary .usa-nav__link:hover,
+.usa-nav__submenu a:hover,
+.jcc-header__translate-nav button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.usa-nav__primary .usa-nav__link:focus,
+.usa-nav__submenu a:focus,
+.jcc-header__translate-nav button:focus {
+  outline: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+// The gold section link at the bottom of mega submenus: underline in
+// blue-60 (per design review) rather than the ink text color, matching
+// the focus blue used elsewhere. Blue-60 on the gold band passes 3:1.
+.jcc-header__submenu-section-item a:hover,
+.jcc-header__submenu-section-item a:focus {
+  text-decoration-color: color("blue-60");
+}
+
+// Body links inside cards (text link lists and footer CTAs): these keep
+// their default underline, so focus thickens the line instead of drawing
+// a square. The underline inherits the link's own text color, so this
+// holds on dark card variants too. Whole-card links (media cards,
+// featured links) are not matched here and keep their focus square.
+.usa-card__body a:focus,
+.usa-card__footer a:focus {
+  outline: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+// Whole-card links (featured links and media cards, where the anchor is
+// the card itself): the focus square stays on the card, and the heading
+// inside is additionally underlined so the focus is visibly tied to the
+// link text (ADA-978 design decision). Focus remains on the anchor, so
+// screen reader behavior is unchanged; this is visual only.
+a.usa-card:focus .usa-card__heading {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
