@@ -19,11 +19,14 @@ $_config: map-merge-by-keys($_config_schemes, base, $_config_schemes, $scheme);
     @include u-padding-bottom(1);
   }
 
-  a {
-    @include u-text-decoration(no-underline);
+  a[href] {
+    @include u-text-decoration(underline);
+    text-decoration-thickness: units(1px);
+    text-underline-offset: 0.25em;
 
-    &:hover {
-      @include u-text-decoration(underline);
+    &:hover,
+    &:focus-visible {
+      text-decoration-thickness: units(2px);
     }
   }
 }
