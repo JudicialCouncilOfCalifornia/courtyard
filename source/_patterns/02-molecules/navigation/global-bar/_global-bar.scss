@@ -7,6 +7,17 @@
     height: 2.5rem;
   }
 
+  a[href] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-thickness: 2px;
+    }
+  }
+
   .jcc-inline-nav {
     @include at-media-max(desktop) {
       flex-wrap: wrap;
@@ -27,7 +38,6 @@
     a {
       @include u-text("white"); // theme
       @include u-font(sans, 5);
-      @include u-text(no-underline);
 
       @include at-media-max(desktop) {
         @include u-display(block);
@@ -58,7 +68,7 @@
   }
 
   a {
-    @include u-text("white", no-underline, no-italic);
+    @include u-text("white", no-italic);
     @include u-display(block);
   }
 }
