@@ -20,13 +20,13 @@ $_config: map-merge-by-keys($_config_schemes, base, $_config_schemes, $scheme);
   }
 
   a[href] {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
+    @include u-text-decoration(underline);
+    text-decoration-thickness: units(1px);
     text-underline-offset: 0.25em;
 
     &:hover,
     &:focus-visible {
-      text-decoration-thickness: 2px;
+      text-decoration-thickness: units(2px);
     }
   }
 }
