@@ -20,10 +20,14 @@ $_config: map-merge-by-keys($_config_schemes, base, $_config_schemes, $scheme);
   }
 
   a {
-    @include u-text-decoration(no-underline);
+    @include u-text-decoration(underline);
+    text-decoration-thickness: units(1px);
+    text-underline-offset: 0.25em;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       @include u-text-decoration(underline);
+      text-decoration-thickness: units(2px);
     }
   }
 }
